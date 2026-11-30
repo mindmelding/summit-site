@@ -15,46 +15,33 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FF5B14'/%3E%3Cpath d='M12 46 L26 26 L33 35 L40 22 L52 46 Z' fill='%2314231C'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/Rubik-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBoldItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Rubik-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Self-hosted: the same Latin subsets the app bundles (SIL OFL, licenses in assets/fonts/). */
   @font-face { font-family: "Rubik"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/Rubik-Regular.woff2") format("woff2"); }
   @font-face { font-family: "Rubik"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/Rubik-Medium.woff2") format("woff2"); }
   @font-face { font-family: "Rubik"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/Rubik-Bold.woff2") format("woff2"); }
   @font-face { font-family: "Rubik"; font-style: normal; font-weight: 800; font-display: swap; src: url("assets/fonts/Rubik-ExtraBold.woff2") format("woff2"); }
-  @font-face { font-family: "Barlow Condensed"; font-style: italic; font-weight: 800; font-display: swap; src: url("assets/fonts/BarlowCondensed-ExtraBoldItalic.woff2") format("woff2"); }
 </style>
 <style>
-  /* Switchbacks look: matches the app's Theme.swift. White ground, ink text, orange/sky/gold fills
-     (never as text on white: use the -text shades), Rubik for words, Barlow Condensed for numbers and headlines. */
+  /* Orange Line look: matches the app's Theme.swift. White ground, ink text, one orange accent
+     (never as small text on white: use --orange-text under 24px), Rubik for everything. */
   :root {
     --ground: #FFFFFF;
+    --raised: #F4F5F4;
     --ink: #14231C;
     --body: #374151;
     --muted: #4B5563;
-    --rule: #E5E7EB;
-    --rule-edge: #C4C8CE;
+    --rule: #E3E6E4;
 
     --orange: #FF5B14;
-    --orange-edge: #C63F00;
     --orange-text: #C63F00;
     --orange-tint: #FFF1E9;
     --orange-soft: #FFD6C2;
 
-    --sky: #1E88FF;
-    --sky-face: #1773E6;
-    --sky-edge: #0F5FC2;
-    --sky-text: #0F5FC2;
-    --sky-tint: #EEF5FF;
-
-    --gold: #FFC21A;
-    --gold-edge: #D99800;
-    --gold-text: #8A6400;
-    --gold-tint: #FFF6D6;
-
-    --font-head: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --font-head: "Rubik", system-ui, sans-serif;
     --wrap: 1170px;
-    --radius-card: 20px;
+    --radius-card: 12px;
     --ease: cubic-bezier(.2, .7, .2, 1);
   }
 
@@ -77,11 +64,11 @@
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   img, svg { display: block; }
-  :focus-visible { outline: 3px solid var(--sky-face); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 
-  /* Headlines and big numbers: Barlow Condensed ExtraBold Italic. */
+  /* Headlines and big numbers: Rubik ExtraBold. */
   h1, h2, h3, .stat-num, .step-n, .brand-word, .paper-stats dd, .peak-name, .marquee-item {
-    font-family: var(--font-head); font-weight: 800; font-style: italic;
+    font-family: var(--font-head); font-weight: 800; letter-spacing: -0.02em;
   }
 
   .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 16px; }
@@ -89,11 +76,11 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* ---------- Header ---------- */
-  .site-header { background: var(--ground); border-bottom: 2px solid var(--rule); position: relative; z-index: 10; }
+  .site-header { background: var(--ground); border-bottom: 1px solid var(--rule); position: relative; z-index: 10; }
   .site-header .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; }
 
   .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
-  .brand-word { display: inline-flex; font-size: 40px; text-transform: uppercase; letter-spacing: .01em; line-height: 1; }
+  .brand-word { display: inline-flex; font-size: 34px; line-height: 1; }
   .brand-word span { display: inline-block; transition: transform .35s var(--ease); }
   /* The letters climb: each one sits a little higher than the last. */
   .brand-word span:nth-child(1) { transform: translateY(3px); }
@@ -104,9 +91,9 @@
   .brand-word span:nth-child(6) { transform: translateY(-4px); }
   .brand:hover .brand-word span { transform: none; }
   .brand-tag {
-    font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
-    background: var(--gold); color: var(--ink); box-shadow: 0 3px 0 var(--gold-edge);
-    padding: 3px 10px; border-radius: 10px; margin-bottom: 3px;
+    font-size: 13px; font-weight: 700;
+    background: var(--ground); color: var(--ink); border: 1px solid var(--rule);
+    padding: 2px 10px; border-radius: 8px; margin-bottom: 3px;
   }
 
   .nav ul { display: flex; gap: 8px; }
@@ -116,7 +103,7 @@
   @media (max-width: 860px) {
     .nav li:not(.keep) { display: none; }
     .nav a { font-size: 16px; padding: 0 4px; }
-    .brand-word { font-size: 34px; }
+    .brand-word { font-size: 30px; }
   }
 
   /* ---------- Hero ---------- */
@@ -127,13 +114,14 @@
   @media (min-width: 960px) { .hero-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; } }
 
   .hero h1 {
-    font-size: clamp(46px, 7.2vw, 92px);
+    font-size: clamp(36px, 6.4vw, 80px);
     color: var(--ink);
-    line-height: .98;
-    letter-spacing: -0.005em;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
     margin-bottom: 24px;
   }
-  .accent { color: var(--orange-text); }
+  /* Accent words are 24px or larger, so they use --orange; smaller orange text uses --orange-text. */
+  .accent { color: var(--orange); }
   .squiggle { position: relative; }
   .squiggle svg { position: absolute; left: 0; right: 0; bottom: -0.1em; width: 100%; height: .22em; overflow: visible; }
   .squiggle path { stroke: var(--orange); stroke-width: 5; fill: none; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.4s .6s var(--ease) forwards; }
@@ -149,28 +137,24 @@
 
   .cta-row { display: flex; flex-wrap: wrap; gap: 16px; }
 
-  /* Chunky pressable button: solid bottom edge in the darker shade; the face drops onto it on :active. */
+  /* Flat button: orange face, ink label, 12px radius. Press = scale 0.97 over 120ms. */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    font-family: "Rubik", system-ui, sans-serif; font-weight: 800; font-size: 16px; line-height: 1.2;
-    letter-spacing: .06em; text-transform: uppercase;
-    min-height: 52px; padding: 14px 28px; margin-bottom: 5px;
-    border-radius: 16px;
+    font-family: "Rubik", system-ui, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.2;
+    min-height: 52px; padding: 14px 28px;
+    border-radius: 12px; border: 1px solid transparent;
     background: var(--orange); color: var(--ink);
-    box-shadow: 0 5px 0 var(--orange-edge);
-    transition: transform .08s ease-out, box-shadow .08s ease-out;
+    transition: transform 120ms ease-out;
   }
-  .btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--orange-edge); }
+  .btn:active { transform: scale(0.97); }
   .btn:disabled { opacity: .65; cursor: wait; }
-  .btn.alt { background: var(--sky-face); color: #FFFFFF; box-shadow: 0 5px 0 var(--sky-edge); }
-  .btn.alt:active { box-shadow: 0 0 0 var(--sky-edge); }
+  .btn.alt { background: var(--ground); color: var(--ink); border-color: var(--rule); }
   .btn svg { flex-shrink: 0; }
-  @media (hover: hover) { .btn:not(:active):not(:disabled):hover { transform: translateY(-1px); } }
 
   /* ---------- Switchbacks trail (hero, decorative) ---------- */
-  .trail { border: 2px solid var(--rule); border-radius: 24px; overflow: hidden; background: var(--ground); max-width: 300px; width: 100%; margin: 0 auto; }
+  .trail { border: 1px solid var(--rule); border-radius: var(--radius-card); overflow: hidden; background: var(--ground); max-width: 300px; width: 100%; margin: 0 auto; }
   .trail svg { width: 100%; height: auto; }
-  .trail text { font-family: var(--font-head); font-weight: 800; font-style: italic; font-size: 18px; }
+  .trail text { font-family: var(--font-head); font-weight: 800; letter-spacing: -0.02em; font-size: 18px; }
   @media (max-width: 959px) { .trail { max-width: 210px; } }
   .trail .node { transform-box: fill-box; transform-origin: center; animation: pop .5s var(--ease) both; }
   .trail .n1 { animation-delay: .3s; } .trail .n2 { animation-delay: .45s; } .trail .n3 { animation-delay: .6s; }
@@ -188,10 +172,10 @@
   .marquee:hover .marquee-track { animation-play-state: paused; }
   .marquee-item {
     display: flex; align-items: center; gap: 48px; padding-right: 48px;
-    font-size: clamp(30px, 3.4vw, 44px); text-transform: uppercase;
+    font-size: clamp(24px, 2.8vw, 36px);
     color: var(--muted); white-space: nowrap;
   }
-  .marquee-item::after { content: "▲"; font-size: .5em; color: var(--orange-text); font-style: normal; }
+  .marquee-item::after { content: "▲"; font-size: .5em; color: var(--orange-text); }
   @keyframes marquee { to { transform: translateX(-50%); } }
   .marquee-caption { margin-top: 16px; font-size: 16px; color: var(--muted); }
 
@@ -201,10 +185,10 @@
   @media (min-width: 768px) { .section { padding: 72px 0; } }
   .section-head { display: flex; align-items: center; margin-bottom: 32px; }
   .section-head h2, .h2 {
-    font-size: clamp(36px, 4.4vw, 52px); color: var(--ink);
-    line-height: 1; letter-spacing: .005em; text-transform: uppercase;
+    font-size: clamp(30px, 4vw, 44px); color: var(--ink);
+    line-height: 1.08; letter-spacing: -0.02em;
   }
-  .bounce { font-size: 28px; font-weight: 700; color: var(--orange-text); margin-left: 10px; animation: arrow-bounce 1.5s infinite ease-in-out; }
+  .bounce { font-size: 28px; font-weight: 700; color: var(--orange); margin-left: 10px; animation: arrow-bounce 1.5s infinite ease-in-out; }
   @keyframes arrow-bounce {
     0%, 10% { transform: translateY(0); } 25% { transform: translateY(-6px); } 40% { transform: translateY(3px); }
     55% { transform: translateY(-2px); } 65% { transform: translateY(1px); } 75%, 100% { transform: translateY(0); }
@@ -214,16 +198,16 @@
   /* ---------- Stats ---------- */
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
   @media (min-width: 900px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-  .stat-num { font-size: clamp(56px, 6.4vw, 84px); letter-spacing: -0.005em; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
-  .stat-num .accent { font-size: .55em; margin-left: 4px; }
+  .stat-num { font-size: clamp(44px, 5.6vw, 72px); letter-spacing: -0.02em; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat-num .accent { font-size: .6em; margin-left: 4px; }
   .stat-label { font-size: 18px; line-height: 1.5; margin-top: 8px; max-width: 240px; }
 
   /* ---------- How it works ---------- */
   .steps { display: grid; gap: 24px; grid-template-columns: 1fr; }
   @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-  .step { border: 2px solid var(--rule); border-radius: var(--radius-card); padding: 24px; background: var(--ground); }
-  .step-n { font-size: 64px; color: var(--orange-text); line-height: 1; margin-bottom: 12px; }
-  .step h3 { font-size: 30px; text-transform: uppercase; color: var(--ink); line-height: 1.05; margin-bottom: 10px; }
+  .step { border: 1px solid var(--rule); border-radius: var(--radius-card); padding: 24px; background: var(--ground); }
+  .step-n { font-size: 48px; color: var(--orange); line-height: 1; margin-bottom: 12px; }
+  .step h3 { font-size: 24px; color: var(--ink); line-height: 1.15; margin-bottom: 10px; }
   .step p { font-size: 17px; line-height: 1.7; }
 
   /* ---------- Feature grid ---------- */
@@ -233,8 +217,9 @@
 
   .card-art {
     aspect-ratio: 2 / 1.15;
-    border: 2px solid var(--rule);
+    border: 1px solid var(--rule);
     border-radius: var(--radius-card);
+    background: var(--raised);
     padding: 22px;
     display: flex; flex-direction: column; justify-content: center; gap: 14px;
     margin-bottom: 18px;
@@ -244,12 +229,10 @@
   @media (min-width: 768px) and (hover: hover) {
     .card:hover .card-art { transform: translateY(-4px); }
   }
-  .bg-sky { background: var(--sky-tint); } .bg-orange { background: var(--orange-tint); } .bg-gold { background: var(--gold-tint); }
-
   .chip {
     font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums;
     background: var(--ground); color: var(--ink); padding: 10px 14px; border-radius: 12px;
-    border: 2px solid var(--rule);
+    border: 1px solid var(--rule);
     display: flex; justify-content: space-between; gap: 12px; align-self: flex-start; max-width: 100%;
   }
   .chip .dim { color: var(--muted); }
@@ -260,13 +243,13 @@
     padding: 8px 14px 9px; border-radius: 12px;
   }
   .dot { width: 10px; height: 10px; border-radius: 99px; background: var(--orange); flex-shrink: 0; }
-  .dot.sky { background: var(--sky); } .dot.gold { background: var(--gold); }
+  .dot.ink { background: var(--ink); }
 
-  .card h3 { font-size: 30px; text-transform: uppercase; color: var(--ink); line-height: 1.05; margin-bottom: 8px; }
+  .card h3 { font-size: 22px; color: var(--ink); line-height: 1.2; margin-bottom: 8px; }
   .card p { font-size: 17px; line-height: 1.7; }
 
   /* ---------- Mountain band ---------- */
-  .band { background: var(--sky-tint); border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }
+  .band { background: var(--ground); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
   .band-layout { display: grid; gap: 48px; align-items: center; grid-template-columns: 1fr; }
   .band-layout > * { min-width: 0; }
   @media (min-width: 980px) { .band-layout { grid-template-columns: 5fr 7fr; gap: 64px; } }
@@ -275,13 +258,12 @@
   .band-copy .note { font-size: 16px; color: var(--muted); }
 
   .paper {
-    background: var(--ground); border: 2px solid var(--rule); border-radius: var(--radius-card);
-    box-shadow: 0 5px 0 var(--rule-edge);
+    background: var(--ground); border: 1px solid var(--rule); border-radius: var(--radius-card);
     padding: 28px 24px; color: var(--ink);
   }
   @media (min-width: 640px) { .paper { padding: 32px 36px; } }
-  .paper-kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .paper h3 { font-size: clamp(40px, 5vw, 56px); text-transform: uppercase; line-height: 1; margin: 6px 0 4px; }
+  .paper-kicker { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .paper h3 { font-size: clamp(32px, 4vw, 44px); line-height: 1.05; margin: 6px 0 4px; }
   .paper .sub { font-size: 16px; color: var(--muted); }
   .profile { margin: 24px 0 18px; }
   .profile svg { width: 100%; height: auto; overflow: visible; }
@@ -290,9 +272,9 @@
   .profile .lbl.here { fill: var(--ink); }
   .profile .lbl-bg { fill: #fff; }
   #fill-rect { transition: y 1.6s var(--ease), height 1.6s var(--ease); }
-  .paper-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--rule); padding-top: 14px; gap: 12px; }
-  .paper-stats dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .paper-stats dd { font-size: clamp(26px, 3vw, 34px); text-transform: uppercase; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .paper-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); padding-top: 14px; gap: 12px; }
+  .paper-stats dt { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .paper-stats dd { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
   .hl { background: linear-gradient(transparent 50%, var(--orange-soft) 50%); padding: 0 2px; }
 
   /* ---------- Walk card ---------- */
@@ -302,25 +284,25 @@
   .screens { display: grid; grid-template-columns: 1fr; gap: 40px; justify-items: center; }
   @media (min-width: 760px) { .screens { grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; } }
   .screen { margin: 0; max-width: 300px; width: 100%; }
-  .screen img { display: block; width: 100%; height: auto; border-radius: 34px; border: 8px solid var(--ink); background: var(--ink); box-shadow: 0 18px 40px rgba(0,0,0,.12); }
+  .screen img { display: block; width: 100%; height: auto; border-radius: 34px; border: 8px solid var(--ink); background: var(--ink); }
   .screen figcaption { margin-top: 16px; text-align: center; font-size: 16px; line-height: 1.4; }
   .screen figcaption b { display: block; font-size: 18px; color: var(--ink); font-weight: 700; }
   .walkcard-art::before {
     content: ""; position: absolute; inset: 0 8%;
-    background: var(--orange-tint); border: 2px solid var(--orange-soft); border-radius: 28px;
+    background: var(--orange-tint); border: 1px solid var(--orange-soft); border-radius: var(--radius-card);
   }
   .walkcard-art img {
-    position: relative; width: min(320px, 78%); height: auto; border-radius: 16px;
-    box-shadow: 0 5px 0 var(--rule-edge), 0 24px 48px -20px rgba(20,35,28,.35);
+    position: relative; width: min(320px, 78%); height: auto; border-radius: var(--radius-card);
+    border: 1px solid var(--rule);
   }
   .walkcard-copy p { font-size: 20px; line-height: 1.65; margin-bottom: 20px; }
   .walkcard-copy .h2 { margin-bottom: 20px; }
 
   /* ---------- Peaks ---------- */
-  .peaks { border-top: 2px solid var(--rule); }
-  .peak { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: baseline; padding: 18px 0; border-bottom: 2px solid var(--rule); }
+  .peaks { border-top: 1px solid var(--rule); }
+  .peak { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule); }
   @media (min-width: 720px) { .peak { grid-template-columns: 2fr 1fr 1.4fr; } }
-  .peak-name { font-size: clamp(28px, 3vw, 36px); text-transform: uppercase; line-height: 1.05; color: var(--ink); display: flex; align-items: center; gap: 12px; }
+  .peak-name { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; color: var(--ink); display: flex; align-items: center; gap: 12px; }
   .peak-name .dot { width: 12px; height: 12px; align-self: center; }
   .peak-ht { font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
   @media (min-width: 720px) { .peak-ht { text-align: left; } }
@@ -329,49 +311,49 @@
   .peaks-more { margin-top: 20px; font-size: 18px; }
 
   /* ---------- Principles ---------- */
-  .principles { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 2px solid var(--rule); }
+  .principles { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--rule); }
   @media (min-width: 800px) { .principles { grid-template-columns: repeat(2, 1fr); column-gap: 64px; } }
-  .principle { display: flex; gap: 20px; padding: 28px 0; border-bottom: 2px solid var(--rule); }
+  .principle { display: flex; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
   .principle-icon {
-    width: 52px; height: 52px; border-radius: 16px; flex-shrink: 0;
+    width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
     display: grid; place-items: center; background: var(--orange-tint); color: var(--ink);
-    border: 2px solid var(--orange-soft);
+    border: 1px solid var(--orange-soft);
   }
-  .principle h3 { font-size: 28px; text-transform: uppercase; line-height: 1.05; color: var(--ink); margin-bottom: 6px; }
+  .principle h3 { font-size: 22px; line-height: 1.2; color: var(--ink); margin-bottom: 6px; }
   .principle p { font-size: 17px; line-height: 1.7; }
-  .principle a { color: var(--sky-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .principle a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
   /* ---------- Closing CTA + waitlist ---------- */
   .closing { padding: 64px 0 40px; scroll-margin-top: 24px; }
   @media (min-width: 768px) { .closing { padding: 104px 0 56px; } }
   .closing h2 {
-    font-size: clamp(46px, 7vw, 84px); color: var(--ink);
-    line-height: .98; margin-bottom: 20px; max-width: 900px;
+    font-size: clamp(34px, 6vw, 72px); color: var(--ink);
+    line-height: 1.05; margin-bottom: 20px; max-width: 900px;
   }
   .closing-sub { font-size: 20px; line-height: 1.65; max-width: 720px; margin-bottom: 32px; }
   .waitlist { max-width: 640px; }
   .waitlist-row {
     display: flex; align-items: center; gap: 8px;
-    background: var(--ground); border: 2px solid var(--muted); border-radius: 20px; padding: 8px 8px 3px 20px;
+    background: var(--ground); border: 1px solid var(--muted); border-radius: 12px; padding: 8px 8px 8px 20px;
   }
-  .waitlist-row:focus-within { outline: 3px solid var(--sky-face); outline-offset: 3px; border-color: var(--ink); }
+  .waitlist-row:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; border-color: var(--ink); }
   .waitlist input {
     flex: 1; min-width: 0; border: 0; background: transparent; outline: none;
-    font: inherit; font-size: 18px; color: var(--ink); padding: 10px 0 13px;
+    font: inherit; font-size: 18px; color: var(--ink); padding: 10px 0;
   }
   .waitlist input::placeholder { color: var(--muted); opacity: 1; }
   @media (max-width: 520px) {
-    .waitlist-row { flex-direction: column; align-items: stretch; padding: 14px 14px 9px; }
-    .waitlist input { padding: 6px 4px 12px; }
+    .waitlist-row { flex-direction: column; align-items: stretch; padding: 14px; }
+    .waitlist input { padding: 6px 4px 10px; }
   }
   .form-note { margin-top: 14px; font-size: 16px; color: var(--muted); min-height: 1.5em; }
   .form-note.err { color: var(--orange-text); font-weight: 500; }
   .waitlist.done .waitlist-row { display: none; }
-  .waitlist.done .form-note { font-family: var(--font-head); font-style: italic; font-size: 32px; line-height: 1.1; color: var(--ink); font-weight: 800; text-transform: uppercase; }
+  .waitlist.done .form-note { font-family: var(--font-head); font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); font-weight: 800; }
   .fine-cta { margin-top: 8px; font-size: 15px; color: var(--muted); }
 
   /* ---------- Footer ---------- */
-  .site-footer { background: var(--ground); border-top: 2px solid var(--rule); padding: 64px 0 48px; margin-top: auto; }
+  .site-footer { background: var(--ground); border-top: 1px solid var(--rule); padding: 64px 0 48px; margin-top: auto; }
   .made-by { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
   @media (min-width: 768px) { .made-by { justify-content: center; } }
   .spin { animation: spin 15s linear infinite; }
@@ -391,14 +373,14 @@
   /* ---------- Scroll to top ---------- */
   .to-top {
     position: fixed; bottom: 32px; right: 32px; z-index: 20;
-    width: 52px; height: 52px; border-radius: 16px;
-    background: var(--orange); color: var(--ink); box-shadow: 0 5px 0 var(--orange-edge);
+    width: 52px; height: 52px; border-radius: 12px;
+    background: var(--orange); color: var(--ink);
     display: grid; place-items: center;
     opacity: 0; pointer-events: none; transform: translateY(8px);
-    transition: opacity .3s, transform .3s var(--ease), box-shadow .08s;
+    transition: opacity .3s, transform .12s ease-out;
   }
   .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
-  .to-top.show:active { transform: translateY(5px); box-shadow: 0 0 0 var(--orange-edge); }
+  .to-top.show:active { transform: scale(0.97); }
   @media (max-width: 600px) { .to-top { bottom: 20px; right: 16px; } }
 
   /* ---------- Reveal on scroll ---------- */
@@ -410,6 +392,7 @@
     .marquee-track { animation: none; }
     .squiggle path { stroke-dashoffset: 0; }
     .trail .node { animation: none; }
+    .btn:active, .to-top.show:active { transform: none; }
     .js .reveal { opacity: 1; transform: none; }
   }
 </style>
@@ -421,7 +404,7 @@
   <div class="wrap">
     <a href="./" class="brand" aria-label="Summit home">
       <span class="brand-word" aria-hidden="true"><span>s</span><span>u</span><span>m</span><span>m</span><span>i</span><span>t</span></span>
-      <span class="brand-tag">iphone</span>
+      <span class="brand-tag">iPhone</span>
     </a>
     <nav class="nav" aria-label="Main">
       <ul>
@@ -455,17 +438,16 @@
       </div>
       <div class="trail reveal" aria-hidden="true">
         <svg viewBox="50 0 305 520" focusable="false">
-          <path d="M-20 560 L80 300 L150 360 L240 120 L300 200 L420 40 L420 560 Z" fill="#EEF5FF"/>
-          <path d="M195 520 L270 450 L195 380 L120 310 L195 240 L270 170 L195 100 L195 40" fill="none" stroke="#E5E7EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 16"/>
-          <g class="node n1"><rect x="242" y="429" width="56" height="52" rx="28" fill="#C63F00"/><rect x="242" y="424" width="56" height="52" rx="28" fill="#FF5B14"/><path transform="translate(259 439) scale(.9167)" d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="node n2"><rect x="167" y="359" width="56" height="52" rx="28" fill="#C63F00"/><rect x="167" y="354" width="56" height="52" rx="28" fill="#FF5B14"/><path transform="translate(184 369) scale(.9167)" d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="node n3"><rect x="92" y="289" width="56" height="52" rx="28" fill="#C63F00"/><rect x="92" y="284" width="56" height="52" rx="28" fill="#FF5B14"/><path transform="translate(109 299) scale(.9167)" d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="node n4"><rect x="160" y="216" width="70" height="62" rx="18" fill="#D99800"/><rect x="160" y="210" width="70" height="62" rx="18" fill="#FFC21A"/><g transform="translate(178 226)"><path d="M17 3L3 27h28z" fill="#fff"/><path d="M17 12l-6 15h12z" fill="#D99800"/></g></g>
-          <g class="node n5"><rect x="242" y="155" width="56" height="52" rx="28" fill="#C4C8CE"/><rect x="242" y="150" width="56" height="52" rx="28" fill="#E5E7EB"/></g>
-          <g class="node n6"><rect x="167" y="81" width="56" height="52" rx="28" fill="#C4C8CE"/><rect x="167" y="76" width="56" height="52" rx="28" fill="#E5E7EB"/></g>
-          <g class="node n7"><circle cx="195" cy="47" r="28" fill="#C4C8CE"/><circle cx="195" cy="42" r="28" fill="#E5E7EB"/><g transform="translate(182 29) scale(1.0833)"><path d="M6 3v18" stroke="#9AA0A8" stroke-width="2.5"/><path d="M6 4h12l-3 4 3 4H6z" fill="#9AA0A8"/></g></g>
-          <text x="240" y="48" fill="#4B5563">SUMMIT</text>
-          <text x="240" y="246" font-size="15" fill="#8A6400">HALFWAY CAMP</text>
+          <path d="M195 520 L270 450 L195 380 L120 310 L195 240 L270 170 L195 100 L195 40" fill="none" stroke="#E3E6E4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>
+          <g class="node n1"><circle cx="270" cy="450" r="28" fill="#FF5B14"/><path transform="translate(259 434) scale(.9167)" d="M5 12l5 5 9-10" fill="none" stroke="#14231C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="node n2"><circle cx="195" cy="380" r="28" fill="#FF5B14"/><path transform="translate(184 364) scale(.9167)" d="M5 12l5 5 9-10" fill="none" stroke="#14231C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="node n3"><circle cx="120" cy="310" r="28" fill="#FF5B14"/><path transform="translate(109 294) scale(.9167)" d="M5 12l5 5 9-10" fill="none" stroke="#14231C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="node n4"><rect x="160" y="210" width="70" height="62" rx="12" fill="#FF5B14"/><g transform="translate(178 226)"><path d="M17 3L3 27h28z" fill="#14231C"/><path d="M17 12l-6 15h12z" fill="#FF5B14"/></g></g>
+          <g class="node n5"><circle cx="270" cy="176" r="27" fill="#FFFFFF" stroke="#E3E6E4" stroke-width="1.5"/></g>
+          <g class="node n6"><circle cx="195" cy="102" r="27" fill="#FFFFFF" stroke="#E3E6E4" stroke-width="1.5"/></g>
+          <g class="node n7"><circle cx="195" cy="42" r="28" fill="#FFFFFF" stroke="#E3E6E4" stroke-width="1.5"/><g transform="translate(182 29) scale(1.0833)"><path d="M6 3v18" stroke="#4B5563" stroke-width="2.5"/><path d="M6 4h12l-3 4 3 4H6z" fill="#4B5563"/></g></g>
+          <text x="240" y="48" fill="#4B5563">Summit</text>
+          <text x="240" y="238" font-size="15" fill="#C63F00"><tspan x="240">Halfway</tspan><tspan x="240" dy="18">camp</tspan></text>
         </svg>
       </div>
       </div>
@@ -550,34 +532,34 @@
 
       <div class="grid">
         <article class="card reveal">
-          <div class="card-art bg-sky">
+          <div class="card-art">
             <div class="chip"><span>Best match · 3.4 mi</span><span class="dim">1,020 ft</span></div>
-            <div class="verdict"><span class="dot sky"></span>Loops from your door</div>
+            <div class="verdict"><span class="dot"></span>Loops from your door</div>
           </div>
           <h3>Loops with the climb you asked for</h3>
           <p>No end point needed. Summit tries loops in several directions and keeps the ones closest to your target.</p>
         </article>
 
         <article class="card reveal" style="transition-delay:.08s">
-          <div class="card-art bg-orange">
+          <div class="card-art">
             <div class="chip"><span>Home → Double Peak</span><span class="dim">412 ft</span></div>
-            <div class="verdict"><span class="dot gold"></span>2½ laps · 1,080 ft</div>
+            <div class="verdict"><span class="dot"></span>2½ laps · 1,080 ft</div>
           </div>
           <h3>Or laps between two points</h3>
           <p>Drop an end pin and it works out how many out-and-backs hit your number, finishing where you meant to.</p>
         </article>
 
         <article class="card reveal" style="transition-delay:.16s">
-          <div class="card-art bg-gold">
+          <div class="card-art">
             <div class="chip"><span>Off the planned route</span><span class="dim">+312 ft</span></div>
-            <div class="verdict"><span class="dot sky"></span>Still counting</div>
+            <div class="verdict"><span class="dot"></span>Still counting</div>
           </div>
           <h3>Wander and it still counts</h3>
           <p>The plan is drawn in pencil and your walk inks over it. Take the detour; every foot goes in the log.</p>
         </article>
 
         <article class="card reveal">
-          <div class="card-art bg-orange">
+          <div class="card-art">
             <div class="chip"><span>Walking · 0:41</span><span class="dim">640 of 1,000 ft</span></div>
             <div class="verdict"><span class="dot"></span>Live while you walk</div>
           </div>
@@ -586,7 +568,7 @@
         </article>
 
         <article class="card reveal" style="transition-delay:.08s">
-          <div class="card-art bg-sky">
+          <div class="card-art">
             <div class="chip"><span>Kilimanjaro · 1,415 m</span><span class="dim">24%</span></div>
             <div class="verdict"><span class="dot"></span>Home-screen widget</div>
           </div>
@@ -595,7 +577,7 @@
         </article>
 
         <article class="card reveal" style="transition-delay:.16s">
-          <div class="card-art bg-gold">
+          <div class="card-art">
             <div class="chip"><span>Sunset · 7:11 pm</span><span class="dim">paper → ink</span></div>
             <div class="verdict"><span class="dot"></span>Turns dark at your sunset</div>
           </div>
@@ -630,7 +612,7 @@
               <rect id="fill-rect" x="0" y="189" width="720" height="111" fill="#FF5B14"/>
             </g>
             <path d="M0 300 L86 246 L194 200 L274 152 L330 92 L388 42 L438 72 L518 152 L604 214 L720 258 L720 300 Z" fill="none" stroke="#14231C" stroke-width="2" stroke-linejoin="round"/>
-            <line x1="0" y1="42" x2="720" y2="42" stroke="#E5E7EB" stroke-width="1"/>
+            <line x1="0" y1="42" x2="720" y2="42" stroke="#E3E6E4" stroke-width="1"/>
             <circle cx="388" cy="42" r="4" fill="#14231C"/>
             <rect class="lbl-bg" x="556" y="12" width="164" height="24"/>
             <text class="lbl" x="716" y="29" text-anchor="end">22,837 ft · summit</text>
@@ -676,10 +658,10 @@
       </div>
       <p class="section-sub reveal">Start with a local hill and work up. At 300 ft a walk, here's roughly how long each one takes.</p>
       <ul class="peaks">
-        <li class="peak reveal"><span class="peak-name"><span class="dot sky"></span>Cowles Mountain</span><span class="peak-ht">1,594 ft</span><span class="peak-time">about 5 walks</span></li>
-        <li class="peak reveal"><span class="peak-name"><span class="dot sky"></span>Half Dome</span><span class="peak-ht">8,839 ft</span><span class="peak-time">about 29 walks</span></li>
-        <li class="peak reveal"><span class="peak-name"><span class="dot gold"></span>Mount Whitney</span><span class="peak-ht">14,505 ft</span><span class="peak-time">about 48 walks</span></li>
-        <li class="peak reveal"><span class="peak-name"><span class="dot gold"></span>Kilimanjaro</span><span class="peak-ht">19,341 ft</span><span class="peak-time">about 64 walks</span></li>
+        <li class="peak reveal"><span class="peak-name"><span class="dot ink"></span>Cowles Mountain</span><span class="peak-ht">1,594 ft</span><span class="peak-time">about 5 walks</span></li>
+        <li class="peak reveal"><span class="peak-name"><span class="dot ink"></span>Half Dome</span><span class="peak-ht">8,839 ft</span><span class="peak-time">about 29 walks</span></li>
+        <li class="peak reveal"><span class="peak-name"><span class="dot ink"></span>Mount Whitney</span><span class="peak-ht">14,505 ft</span><span class="peak-time">about 48 walks</span></li>
+        <li class="peak reveal"><span class="peak-name"><span class="dot ink"></span>Kilimanjaro</span><span class="peak-ht">19,341 ft</span><span class="peak-time">about 64 walks</span></li>
         <li class="peak reveal"><span class="peak-name"><span class="dot"></span>Aconcagua</span><span class="peak-ht">22,837 ft</span><span class="peak-time">about 76 walks</span></li>
         <li class="peak reveal"><span class="peak-name"><span class="dot"></span>Everest</span><span class="peak-ht">29,032 ft</span><span class="peak-time">about 97 walks</span></li>
       </ul>
@@ -740,7 +722,7 @@
     <div class="made-by">
       <svg class="spin" width="44" height="44" viewBox="0 0 100 100" aria-hidden="true">
         <defs><path id="circ" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
-        <text font-family="Rubik, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#14231C"><textPath href="#circ">MINDMELDING · MINDMELDING ·</textPath></text>
+        <text font-family="Rubik, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#14231C"><textPath href="#circ">mindmelding · mindmelding ·</textPath></text>
         <circle cx="50" cy="50" r="9" fill="#FF5B14"/>
       </svg>
       <p>Made by the <a href="https://mindmelding.dev" target="_blank" rel="noopener">mindmelding</a> team.</p>
